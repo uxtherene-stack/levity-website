@@ -1,0 +1,9 @@
+
+body{margin:0}
+* { box-sizing:border-box; }
+a { color:inherit; }
+a:hover { color:#A84A26; }
+::selection { background:#F3D2BE; }
+
+/* hover styles from style-hover */
+.hv1:hover{background:#A84A26 !important;color:#FFFFFF !important}

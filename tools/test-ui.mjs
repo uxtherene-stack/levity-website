@@ -1,0 +1,18 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage(); await p.setViewport({ width: 1440, height: 900 });
+const errs = []; p.on('pageerror', e => errs.push(e.message));
+await p.goto('http://localhost:8787/', { waitUntil: 'networkidle0' });
+await new Promise(r => setTimeout(r, 7500));
+const bf = await p.evaluate(() => { const w = [...document.querySelectorAll('h1 span')].find(s => s.textContent.trim() === 'land'); const el = [...document.querySelectorAll('div[aria-hidden=true]')].find(d => d.querySelector('.wl')); if (!el || !w) return 'no butterfly'; const a = el.getBoundingClientRect(), c = w.getBoundingClientRect(); return { butterflyX: Math.round(a.left), wordX: Math.round(c.left), dy: Math.round(a.top - c.top) }; });
+const tok = async () => p.evaluate(() => document.querySelector('.v-tok').getAttribute('aria-label'));
+const t0 = await tok(); await p.click('.v-tok'); await new Promise(r => setTimeout(r, 300)); const t1 = await tok();
+const card = async () => p.evaluate(() => document.querySelector('.lo-card').className);
+const c0 = await card();
+await p.evaluate(() => document.querySelector('.lo-card').scrollIntoView({ block: 'center' })); await new Promise(r => setTimeout(r, 600));
+const c1 = await card(); await new Promise(r => setTimeout(r, 7600)); const c2 = await card();
+const open0 = await p.evaluate(() => [...document.querySelectorAll('.v-ha-p')].map(e => e.classList.contains('is-open') ? 1 : 0).join(''));
+await p.evaluate(() => document.querySelectorAll('.v-ha-p')[3].querySelector('button, [role=button], .v-ha-lb').click()); await new Promise(r => setTimeout(r, 500));
+const open1 = await p.evaluate(() => [...document.querySelectorAll('.v-ha-p')].map(e => e.classList.contains('is-open') ? 1 : 0).join(''));
+console.log({ bf, pill: [t0, t1], hill: [c0, c1, c2], areas: [open0, open1], errs });
+await b.close();
