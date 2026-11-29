@@ -1128,6 +1128,14 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 }
 @media (prefers-reduced-motion: reduce) { .v-ph-step, .v-ph-foot, .lv-hd, .lv-hd-in { transition:none !important; } .v-ph-x.on-true { animation:none; } }
 
+/* phones: hillside captions take the height of the current caption, eased, instead of reserving space for the longest */
+@media (max-width:900px) {
+  .lo-cs { display:block; overflow:hidden; transition:height .45s cubic-bezier(.22,.61,.36,1); }
+  .lo-c { display:none; opacity:1; transform:none; transition:none; }
+  .lh-flood .lo-c-flood, .lh-drought .lo-c-drought, .lh-fire .lo-c-fire { display:block; animation:v-phin .45s ease both; }
+}
+@media (prefers-reduced-motion: reduce) { .lo-cs { transition:none !important; } .lo-c { animation:none !important; } }
+
 /* hover styles from style-hover */
 .hv1:hover{background:#ECE6D8 !important;color:#0F1F3D !important}
 .hv2:hover{background:#ECE6D8 !important;color:#0F1F3D !important}

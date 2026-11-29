@@ -1142,6 +1142,14 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   .lv-hd.is-sc .lv-hd-in { box-shadow:0 8px 24px -16px rgba(15,31,61,.35); }
 }
 @media (prefers-reduced-motion: reduce) { .v-ph-step, .v-ph-foot, .lv-hd, .lv-hd-in { transition:none !important; } .v-ph-x.on-true { animation:none; } }
+
+/* phones: hillside captions take the height of the current caption, eased, instead of reserving space for the longest */
+@media (max-width:900px) {
+  .lo-cs { display:block; overflow:hidden; transition:height .45s cubic-bezier(.22,.61,.36,1); }
+  .lo-c { display:none; opacity:1; transform:none; transition:none; }
+  .lh-flood .lo-c-flood, .lh-drought .lo-c-drought, .lh-fire .lo-c-fire { display:block; animation:v-phin .45s ease both; }
+}
+@media (prefers-reduced-motion: reduce) { .lo-cs { transition:none !important; } .lo-c { animation:none !important; } }
 </style>
 </helmet>
 
@@ -1575,18 +1583,21 @@ class Component extends DCLogic {
   }
 
   getSnapshotBeforeUpdate() {
-    return [...document.querySelectorAll('.v-ph-step, .v-ph-foot')].map(w => w.offsetHeight);
+    const hs = sel => [...document.querySelectorAll(sel)].map(w => w.offsetHeight);
+    return { step: hs('.v-ph-step, .v-ph-foot'), cap: hs('.lo-cs') };
   }
 
   componentDidUpdate(pp, ps, snap) {
-    // phones: when the step changes, the card eases to the height its new copy needs
-    if (!ps || ps.beat === this.state.beat || !snap || this.reduced() || !window.matchMedia('(max-width:900px)').matches) return;
-    document.querySelectorAll('.v-ph-step, .v-ph-foot').forEach((w, i) => {
-      const h0 = snap[i]; w.style.height = 'auto'; const h1 = w.offsetHeight;
+    // phones: when a step or the weather changes, the block eases to the height its new copy needs
+    if (!ps || !snap || this.reduced() || !window.matchMedia('(max-width:900px)').matches) return;
+    const ease = (sel, before) => document.querySelectorAll(sel).forEach((w, i) => {
+      const h0 = before[i]; w.style.height = 'auto'; const h1 = w.offsetHeight;
       if (!h0 || Math.abs(h1 - h0) < 2) { w.style.height = ''; return; }
       w.style.height = h0 + 'px'; void w.offsetHeight; w.style.height = h1 + 'px';
       clearTimeout(w._t); w._t = setTimeout(() => { w.style.height = ''; }, 520);
     });
+    if (ps.beat !== this.state.beat) ease('.v-ph-step, .v-ph-foot', snap.step);
+    if (ps.ev !== this.state.ev) ease('.lo-cs', snap.cap);
   }
 
   componentDidMount() {
