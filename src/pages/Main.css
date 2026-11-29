@@ -1046,6 +1046,47 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 .lv-phbr { display:none; }
 @media (max-width:640px) { .lv-phbr { display:inline; } }
 
+/* ── Phones and small tablets: steps become tabs above the map, the chosen step's text sits in the map card ── */
+.v-ph-step { display:none; }
+@media (max-width:900px) {
+  .v-spl .v-win { order:0; }
+  .v-spl-l { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; }
+  .v-spl-i button { grid-template-columns:minmax(0,1fr); align-content:start; gap:4px; padding:10px 10px 0; min-height:0; height:100%; border-radius:14px; }
+  .v-spl-n { grid-row:auto; padding-top:0; }
+  .v-spl-t { font-size:13px; line-height:1.25; font-weight:600; }
+  .v-spl-d, .v-spl-i.is-on .v-spl-d { display:none !important; }
+  .v-spl-pr { grid-column:1; margin:8px 0 10px; }
+  .v-ph-step { display:block; padding:16px 18px 0; border-top:1px solid #EFEAE1; }
+  .v-ph-t { margin:0; font-size:17px; font-weight:600; color:#0F1F3D; }
+  .v-ph-d { margin:6px 0 0; font-size:15px; line-height:1.5; color:#46526B; min-height:4.5em; }
+}
+@media (max-width:640px) {
+  /* whole map on screen, no sideways swiping; labels enlarged to stay readable at this size */
+  .v-map { overflow:visible !important; }
+  .v-map .m-map { width:auto !important; }
+  .v-pan { display:none !important; }
+  .m-mono { font-size:15px; stroke-width:5; }
+  .m-name { font-size:32px; stroke-width:7; }
+  .m-name-s { font-size:24px; }
+  .m-tag { font-size:17px; stroke-width:5; }
+  .m-ckt { font-size:15px; }
+  .m-legend { display:none; }
+  .v-spl-t { font-size:12px; }
+  .v-ph-d { min-height:6em; }
+  /* header: a solid full-width bar on the top edge, hidden while scrolling down */
+  .lv-hd { padding:0 !important; transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+  .lv-hd.is-hid { transform:translateY(-100%); }
+  .lv-hd-in { border-radius:0 !important; border-width:0 0 1px !important; padding:10px 10px 10px 20px !important; background:#F6F2EAF5 !important; }
+}
+@media (max-width:640px) and (prefers-reduced-motion: reduce) { .lv-hd { transition:none; } }
+
+@media (max-width:640px) {
+  .m-name-s { font-size:22px; transform:translate(-64px,-22px); }
+  .m-floodtag { font-size:14px; text-anchor:end; transform:translateX(266px); }
+  .v-q { display:none; }
+  .v-wfoot { min-height:0; }
+}
+
 /* hover styles from style-hover */
 .hv1:hover{background:#ECE6D8 !important;color:#0F1F3D !important}
 .hv2:hover{background:#ECE6D8 !important;color:#0F1F3D !important}

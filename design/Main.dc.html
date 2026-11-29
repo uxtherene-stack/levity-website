@@ -1060,13 +1060,54 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 /* phones: end the line after "land," so the butterfly has clear space beside it */
 .lv-phbr { display:none; }
 @media (max-width:640px) { .lv-phbr { display:inline; } }
+
+/* ── Phones and small tablets: steps become tabs above the map, the chosen step's text sits in the map card ── */
+.v-ph-step { display:none; }
+@media (max-width:900px) {
+  .v-spl .v-win { order:0; }
+  .v-spl-l { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; }
+  .v-spl-i button { grid-template-columns:minmax(0,1fr); align-content:start; gap:4px; padding:10px 10px 0; min-height:0; height:100%; border-radius:14px; }
+  .v-spl-n { grid-row:auto; padding-top:0; }
+  .v-spl-t { font-size:13px; line-height:1.25; font-weight:600; }
+  .v-spl-d, .v-spl-i.is-on .v-spl-d { display:none !important; }
+  .v-spl-pr { grid-column:1; margin:8px 0 10px; }
+  .v-ph-step { display:block; padding:16px 18px 0; border-top:1px solid #EFEAE1; }
+  .v-ph-t { margin:0; font-size:17px; font-weight:600; color:#0F1F3D; }
+  .v-ph-d { margin:6px 0 0; font-size:15px; line-height:1.5; color:#46526B; min-height:4.5em; }
+}
+@media (max-width:640px) {
+  /* whole map on screen, no sideways swiping; labels enlarged to stay readable at this size */
+  .v-map { overflow:visible !important; }
+  .v-map .m-map { width:auto !important; }
+  .v-pan { display:none !important; }
+  .m-mono { font-size:15px; stroke-width:5; }
+  .m-name { font-size:32px; stroke-width:7; }
+  .m-name-s { font-size:24px; }
+  .m-tag { font-size:17px; stroke-width:5; }
+  .m-ckt { font-size:15px; }
+  .m-legend { display:none; }
+  .v-spl-t { font-size:12px; }
+  .v-ph-d { min-height:6em; }
+  /* header: a solid full-width bar on the top edge, hidden while scrolling down */
+  .lv-hd { padding:0 !important; transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+  .lv-hd.is-hid { transform:translateY(-100%); }
+  .lv-hd-in { border-radius:0 !important; border-width:0 0 1px !important; padding:10px 10px 10px 20px !important; background:#F6F2EAF5 !important; }
+}
+@media (max-width:640px) and (prefers-reduced-motion: reduce) { .lv-hd { transition:none; } }
+
+@media (max-width:640px) {
+  .m-name-s { font-size:22px; transform:translate(-64px,-22px); }
+  .m-floodtag { font-size:14px; text-anchor:end; transform:translateX(266px); }
+  .v-q { display:none; }
+  .v-wfoot { min-height:0; }
+}
 </style>
 </helmet>
 
 <div class="lv-sheet" style="position:relative; background:#F6F2EA; color:#0F1F3D; font-family:'Figtree',sans-serif; -webkit-font-smoothing:antialiased;">
 
-  <header style="position:sticky; top:0; z-index:20; padding:14px clamp(16px,3vw,32px);">
-    <div style="max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:nowrap; background:#F6F2EAE6; backdrop-filter:blur(10px); border:1px solid rgba(23,48,95,0.12); border-radius:999px; padding:6px 6px 6px 26px;">
+  <header class="lv-hd" style="position:sticky; top:0; z-index:20; padding:14px clamp(16px,3vw,32px);">
+    <div class="lv-hd-in" style="max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:nowrap; background:#F6F2EAE6; backdrop-filter:blur(10px); border:1px solid rgba(23,48,95,0.12); border-radius:999px; padding:6px 6px 6px 26px;">
       <a href="#top" style="font-family:'Gloock',serif; font-size:26px; line-height:1;">Levity</a>
       <nav aria-label="Page sections" style="display:flex; gap:4px; flex-wrap:nowrap; align-items:center;">
         <a href="#what" class="lv-navlink" style="display:inline-flex; align-items:center; height:44px; padding:0 14px; border-radius:999px; font-size:14.5px; color:#2B3A57;" style-hover="background:#ECE6D8; color:#0F1F3D;">What we do</a>
@@ -1218,6 +1259,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 <g class="m-legend" transform="translate(452 26)"><g transform="translate(6 -4)"><circle r="6" class="m-slip-h"></circle><path d="M-2.5 -2.5 L2.5 2.5 M2.5 -2.5 L-2.5 2.5" class="m-x"></path></g><text x="18" y="0" class="m-leg">Landslip</text><path d="M78 -4 h22" class="m-one-l"></path><text x="106" y="0" class="m-leg">Closed or one lane</text></g>
 </svg></div></div>
               <p class="v-pan" style="margin:0;">Swipe to see the whole map</p>
+              <div class="v-ph-step" aria-live="polite"><p class="v-ph-t">{{ beatT }}</p><p class="v-ph-d">{{ beatD }}</p></div>
               <div class="v-wfoot">
                 <sc-if value="{{ beat1 }}" hint-placeholder-val="{{ false }}"><div class="v-tl"><span class="v-tl-k">Nimbin Road</span><span class="v-tl-bar"><i style="left:1.7%; width:45.0%;"></i></span><span class="v-tl-k">Tuntable Creek Road</span><span class="v-tl-bar"><i style="left:1.7%; width:21.7%;"></i><i class="v-tl-soft" style="left:23.3%; width:66.7%;"></i><i style="left:90%; width:10%; animation-delay:1s;"></i></span><span class="v-tl-ax"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></span><span class="v-tl-note">Solid: closed or down to one lane. Hatched: temporary single lane. Tuntable Creek Road closed again on 6 July 2026 for about 12 months, for the permanent repair.</span></div></sc-if>
                 <sc-if value="{{ beat3 }}" hint-placeholder-val="{{ false }}"><dl class="v-dl"><div><dt>Site</dt><dd>Nimbin and district</dd></div><div><dt>Duration</dt><dd>12 months</dd></div><div><dt>Methods</dt><dd>Interviews, mapping, workshops</dd></div><div><dt>Outputs</dt><dd>Two maps, a gap analysis and a public plan</dd></div></dl></sc-if>
@@ -1444,6 +1486,8 @@ class Component extends DCLogic {
       rotRef: this.rotRef,
       beatCls: 'b' + this.state.beat,
       beatN: '0' + (this.state.beat + 1),
+      beatT: BEATS[this.state.beat].t,
+      beatD: BEATS[this.state.beat].d,
       beatCap: BEATS[this.state.beat].d,
       maniRef: this.maniRef,
       beat1: this.state.beat === 1,
@@ -1497,6 +1541,7 @@ class Component extends DCLogic {
     window.addEventListener('resize', this._onResize);
     this.reveal();
     this.hillWatch();
+    this.hdWatch();
     this.counters();
     this.rotate();
     this.night();
@@ -1518,6 +1563,7 @@ class Component extends DCLogic {
     if (this._io5) this._io5.disconnect();
     if (this._io6) this._io6.disconnect();
     if (this._io7) this._io7.disconnect();
+    if (this._hdScroll) window.removeEventListener('scroll', this._hdScroll);
     clearTimeout(this._hillT);
     if (this._onMani) window.removeEventListener('scroll', this._onMani);
     clearTimeout(this._rt);
@@ -1661,6 +1707,24 @@ class Component extends DCLogic {
     if (this.reduced()) { this.setState({ beat: i }); return; }
     this.setState({ beat: i, cyc: this.state.cyc + 1, rotOn: true });
     this.tickRot();
+  }
+
+  // phones: the header slides away while scrolling down and returns on any scroll up
+  hdWatch() {
+    const hd = document.querySelector('.lv-hd');
+    if (!hd) return;
+    let last = window.scrollY, raf = 0;
+    this._hdScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY, d = y - last;
+        if (Math.abs(d) < 6) return;
+        hd.classList.toggle('is-hid', d > 0 && y > 140);
+        last = y;
+      });
+    };
+    window.addEventListener('scroll', this._hdScroll, { passive: true });
   }
 
   hillWatch() {
