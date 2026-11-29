@@ -1087,6 +1087,26 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   .v-wfoot { min-height:0; }
 }
 
+/* phones: breathing room under the step text; drop the beige footer when it has nothing in it */
+@media (max-width:900px) {
+  .v-ph-step { padding-bottom:22px; }
+  .v-ph-d { min-height:0; }
+  .v-wfoot { padding:18px 18px 20px; }
+  .v-wfoot:not(:has(.v-tl, .v-dl)) { display:none; }
+}
+
+/* phones: every step's text and panel share one space sized to the tallest, so the card never changes height as steps rotate */
+.v-ph-foot { display:none; }
+@media (max-width:900px) {
+  .v-wfoot { display:none !important; }
+  .v-ph-step, .v-ph-foot { display:grid; }
+  .v-ph-foot { background:#F4F0E8; border-top:1px solid #EFEAE1; padding:18px 18px 20px; }
+  .v-ph-x { grid-area:1 / 1; min-width:0; visibility:hidden; opacity:0; transition:opacity .35s ease, visibility 0s linear .35s; }
+  .v-ph-x.on-true { visibility:visible; opacity:1; transition:opacity .45s ease .1s, visibility 0s; }
+  .v-ph-foot .v-q { display:block !important; margin:0; }
+}
+@media (prefers-reduced-motion: reduce) { .v-ph-x { transition:none !important; } }
+
 /* hover styles from style-hover */
 .hv1:hover{background:#ECE6D8 !important;color:#0F1F3D !important}
 .hv2:hover{background:#ECE6D8 !important;color:#0F1F3D !important}

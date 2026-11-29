@@ -1101,6 +1101,26 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   .v-q { display:none; }
   .v-wfoot { min-height:0; }
 }
+
+/* phones: breathing room under the step text; drop the beige footer when it has nothing in it */
+@media (max-width:900px) {
+  .v-ph-step { padding-bottom:22px; }
+  .v-ph-d { min-height:0; }
+  .v-wfoot { padding:18px 18px 20px; }
+  .v-wfoot:not(:has(.v-tl, .v-dl)) { display:none; }
+}
+
+/* phones: every step's text and panel share one space sized to the tallest, so the card never changes height as steps rotate */
+.v-ph-foot { display:none; }
+@media (max-width:900px) {
+  .v-wfoot { display:none !important; }
+  .v-ph-step, .v-ph-foot { display:grid; }
+  .v-ph-foot { background:#F4F0E8; border-top:1px solid #EFEAE1; padding:18px 18px 20px; }
+  .v-ph-x { grid-area:1 / 1; min-width:0; visibility:hidden; opacity:0; transition:opacity .35s ease, visibility 0s linear .35s; }
+  .v-ph-x.on-true { visibility:visible; opacity:1; transition:opacity .45s ease .1s, visibility 0s; }
+  .v-ph-foot .v-q { display:block !important; margin:0; }
+}
+@media (prefers-reduced-motion: reduce) { .v-ph-x { transition:none !important; } }
 </style>
 </helmet>
 
@@ -1259,7 +1279,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 <g class="m-legend" transform="translate(452 26)"><g transform="translate(6 -4)"><circle r="6" class="m-slip-h"></circle><path d="M-2.5 -2.5 L2.5 2.5 M2.5 -2.5 L-2.5 2.5" class="m-x"></path></g><text x="18" y="0" class="m-leg">Landslip</text><path d="M78 -4 h22" class="m-one-l"></path><text x="106" y="0" class="m-leg">Closed or one lane</text></g>
 </svg></div></div>
               <p class="v-pan" style="margin:0;">Swipe to see the whole map</p>
-              <div class="v-ph-step" aria-live="polite"><p class="v-ph-t">{{ beatT }}</p><p class="v-ph-d">{{ beatD }}</p></div>
+              <div class="v-ph-step" aria-live="polite"><sc-for list="{{ beats }}" as="b" hint-placeholder-count="4"><div class="v-ph-x on-{{ b.onStr }}"><p class="v-ph-t">{{ b.t }}</p><p class="v-ph-d">{{ b.d }}</p></div></sc-for></div>
+              <div class="v-ph-foot"><div class="v-ph-x on-{{ phTl }}"><div class="v-tl"><span class="v-tl-k">Nimbin Road</span><span class="v-tl-bar"><i style="left:1.7%; width:45.0%;"></i></span><span class="v-tl-k">Tuntable Creek Road</span><span class="v-tl-bar"><i style="left:1.7%; width:21.7%;"></i><i class="v-tl-soft" style="left:23.3%; width:66.7%;"></i><i style="left:90%; width:10%; animation-delay:1s;"></i></span><span class="v-tl-ax"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></span><span class="v-tl-note">Solid: closed or down to one lane. Hatched: temporary single lane. Tuntable Creek Road closed again on 6 July 2026 for about 12 months, for the permanent repair.</span></div></div><div class="v-ph-x on-{{ phDl }}"><dl class="v-dl"><div><dt>Site</dt><dd>Nimbin and district</dd></div><div><dt>Duration</dt><dd>12 months</dd></div><div><dt>Methods</dt><dd>Interviews, mapping, workshops</dd></div><div><dt>Outputs</dt><dd>Two maps, a gap analysis and a public plan</dd></div></dl></div><div class="v-ph-x on-{{ phQ }}"><p class="v-q">{{ beatQ }}</p></div></div>
               <div class="v-wfoot">
                 <sc-if value="{{ beat1 }}" hint-placeholder-val="{{ false }}"><div class="v-tl"><span class="v-tl-k">Nimbin Road</span><span class="v-tl-bar"><i style="left:1.7%; width:45.0%;"></i></span><span class="v-tl-k">Tuntable Creek Road</span><span class="v-tl-bar"><i style="left:1.7%; width:21.7%;"></i><i class="v-tl-soft" style="left:23.3%; width:66.7%;"></i><i style="left:90%; width:10%; animation-delay:1s;"></i></span><span class="v-tl-ax"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></span><span class="v-tl-note">Solid: closed or down to one lane. Hatched: temporary single lane. Tuntable Creek Road closed again on 6 July 2026 for about 12 months, for the permanent repair.</span></div></sc-if>
                 <sc-if value="{{ beat3 }}" hint-placeholder-val="{{ false }}"><dl class="v-dl"><div><dt>Site</dt><dd>Nimbin and district</dd></div><div><dt>Duration</dt><dd>12 months</dd></div><div><dt>Methods</dt><dd>Interviews, mapping, workshops</dd></div><div><dt>Outputs</dt><dd>Two maps, a gap analysis and a public plan</dd></div></dl></sc-if>
@@ -1486,8 +1507,9 @@ class Component extends DCLogic {
       rotRef: this.rotRef,
       beatCls: 'b' + this.state.beat,
       beatN: '0' + (this.state.beat + 1),
-      beatT: BEATS[this.state.beat].t,
-      beatD: BEATS[this.state.beat].d,
+      phTl: this.state.beat === 1 ? 'true' : 'false',
+      phDl: this.state.beat === 3 ? 'true' : 'false',
+      phQ: (this.state.beat === 0 || this.state.beat === 2) ? 'true' : 'false',
       beatCap: BEATS[this.state.beat].d,
       maniRef: this.maniRef,
       beat1: this.state.beat === 1,
