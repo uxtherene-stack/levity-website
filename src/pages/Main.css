@@ -1107,6 +1107,27 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 }
 @media (prefers-reduced-motion: reduce) { .v-ph-x { transition:none !important; } }
 
+/* ── Phones, round 2: steadier header, even step tabs, card height follows its copy ── */
+.v-spl-s { display:none; }
+@media (max-width:900px) {
+  .v-spl-i button { display:flex; flex-direction:column; align-items:stretch; height:100%; padding:10px 10px 0; }
+  .v-spl-t { display:none; }
+  .v-spl-s { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.5em; font-size:13px; line-height:1.25; font-weight:600; color:#A9B6D3; transition:color .4s ease; }
+  .v-spl-i.is-on .v-spl-s { color:#F6F2EA; }
+  .v-spl-pr { margin:auto 0 10px; position:relative; top:8px; }
+  .v-ph-step, .v-ph-foot { display:block; overflow:hidden; transition:height .45s cubic-bezier(.22,.61,.36,1); }
+  .v-ph-x { display:none; visibility:visible; opacity:1; transition:none; }
+  .v-ph-x.on-true { display:block; animation:v-phin .45s ease both; }
+}
+@keyframes v-phin { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+@media (max-width:640px) {
+  .lv-hd { transition:transform .5s cubic-bezier(.22,.61,.36,1); will-change:transform; }
+  .lv-hd.is-hid { transform:translateY(calc(-100% - 4px)); }
+  .lv-hd-in { transition:box-shadow .3s ease; }
+  .lv-hd.is-sc .lv-hd-in { box-shadow:0 8px 24px -16px rgba(15,31,61,.35); }
+}
+@media (prefers-reduced-motion: reduce) { .v-ph-step, .v-ph-foot, .lv-hd, .lv-hd-in { transition:none !important; } .v-ph-x.on-true { animation:none; } }
+
 /* hover styles from style-hover */
 .hv1:hover{background:#ECE6D8 !important;color:#0F1F3D !important}
 .hv2:hover{background:#ECE6D8 !important;color:#0F1F3D !important}
