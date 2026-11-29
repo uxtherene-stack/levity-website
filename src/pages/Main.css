@@ -1136,6 +1136,28 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 }
 @media (prefers-reduced-motion: reduce) { .lo-cs { transition:none !important; } .lo-c { animation:none !important; } }
 
+/* phones: hero drops the three numbered points so the painting sits right under the buttons */
+@media (max-width:640px) {
+  .lv-pts { display:none !important; }
+  #top { min-height:0 !important; }
+}
+/* phones: area cards open and close with a smooth height change instead of snapping */
+@media (max-width:900px) {
+  .v-ha-p, .v-ha-p.is-open { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:60px 0fr; transition:grid-template-rows .55s cubic-bezier(.22,.61,.36,1), box-shadow .25s ease, background-color .25s ease; }
+  .v-ha-p.is-open { grid-template-rows:0px 1fr; }
+  .v-ha-lb, .v-ha-p.is-open .v-ha-lb { display:flex; min-height:0; height:auto; overflow:hidden; opacity:1; transition:opacity .25s ease .2s; }
+  .v-ha-p.is-open .v-ha-lb { opacity:0; transition:opacity .15s ease; }
+  .v-ha-p .v-ha-ct, .v-ha-p:not(.is-open) .v-ha-ct, .v-ha-p.is-open .v-ha-ct { display:block !important; position:static; width:auto !important; padding:0 !important; min-height:0; overflow:hidden; transform:none; }
+  .v-ha-p:not(.is-open) .v-ha-ct { opacity:0; visibility:hidden; transition:opacity .2s ease, visibility 0s linear .55s; }
+  .v-ha-p.is-open .v-ha-ct { opacity:1; visibility:visible; transition:opacity .45s ease .15s, visibility 0s; }
+  .v-ha-l { padding:24px 22px 0; transform:translateY(8px); transition:transform .6s cubic-bezier(.22,.61,.36,1) .1s; }
+  .v-ha-p.is-open .v-ha-l { transform:none; }
+  .v-ha-r { margin:20px 0 0 !important; overflow:hidden; }
+  .v-ha-r .v-ha-dg .opt-img { transform:scale(1.06); transition:transform 1.2s cubic-bezier(.22,.61,.36,1); }
+  .v-ha-p.is-open .v-ha-r .v-ha-dg .opt-img { transform:none; }
+}
+@media (max-width:900px) and (prefers-reduced-motion: reduce) { .v-ha-p, .v-ha-lb, .v-ha-ct, .v-ha-l, .v-ha-r .v-ha-dg .opt-img { transition:none !important; } }
+
 /* hover styles from style-hover */
 .hv1:hover{background:#ECE6D8 !important;color:#0F1F3D !important}
 .hv2:hover{background:#ECE6D8 !important;color:#0F1F3D !important}
