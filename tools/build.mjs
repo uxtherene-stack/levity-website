@@ -48,7 +48,7 @@ const outOf = name => Object.keys(clientRes.metafile.outputs).find(f => path.bas
 // 3. CSS per page (minified)
 const cssFor = async name => {
   const raw = fs.readFileSync(path.join(ROOT, 'src/fonts.css'), 'utf8') + fs.readFileSync(path.join(GEN, name + '.css'), 'utf8');
-  const r = await esbuild.transform(raw, { loader: 'css', minify: true });
+  const r = await esbuild.transform(raw, { loader: 'css', minify: true, target: ['safari15', 'ios15', 'chrome100', 'firefox100'] });
   const file = `css/${name.toLowerCase()}-${hash(r.code)}.css`;
   fs.mkdirSync(path.join(DIST, 'css'), { recursive: true });
   fs.writeFileSync(path.join(DIST, file), r.code);

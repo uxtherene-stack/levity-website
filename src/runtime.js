@@ -23,6 +23,7 @@ export function sty(str) {
     cur += ch;
   }
   if (cur.trim()) push(cur);
+  if (o.backdropFilter && !o.WebkitBackdropFilter) o.WebkitBackdropFilter = o.backdropFilter;
   cache.set(str, o);
   return o;
 }

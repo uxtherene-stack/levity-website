@@ -57,6 +57,7 @@ const styleKey = k => k.startsWith('--') ? k : k.startsWith('-') ? camel(k.slice
 function styleObj(str) {
   const o = {};
   for (const d of splitDecls(str)) { const i = d.indexOf(':'); if (i < 0) continue; const k = d.slice(0, i).trim(), v = d.slice(i + 1).trim(); if (k) o[styleKey(k)] = v; }
+  if (o.backdropFilter && !o.WebkitBackdropFilter) o.WebkitBackdropFilter = o.backdropFilter;
   return o;
 }
 
@@ -150,5 +151,5 @@ export const meta = ${J({ name: NAME, title, lang, defaults, headLinks })};
 `;
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 fs.writeFileSync(outFile, out);
-fs.writeFileSync(outFile.replace(/\.js$/, '.css'), fixUrls(css) + '\n/* hover styles from style-hover */\n' + hoverCss.join('\n') + '\n');
+fs.writeFileSync(outFile.replace(/\.js$/, '.css'), fixUrls(css).replace(/(^|[;{\s])backdrop-filter:([^;}]*)/g, '$1-webkit-backdrop-filter:$2;backdrop-filter:$2') + '\n/* hover styles from style-hover */\n' + hoverCss.join('\n') + '\n');
 console.log(NAME, 'ok:', roots.length, 'roots,', hv, 'hover styles,', Object.keys(defaults).length, 'defaults');

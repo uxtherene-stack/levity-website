@@ -1051,6 +1051,15 @@ input:focus, textarea:focus { outline:2px solid #A84A26; outline-offset:2px; }
 /* weather pill: room for descenders (the g in drought) without changing the line height */
 .v-tok { height:1.26em; margin:-.2em .04em -.06em; }
 .v-tok-w { position:relative; top:-.07em; }
+
+/* phones: smaller butterfly, scaled from its feet so it still lands in the same spot */
+@media (max-width:640px) { .lv-bfly > div { transform:scale(.72); transform-origin:50% 100%; } }
+/* iPhone: keep text at the designed size when the phone is turned sideways */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+
+/* phones: end the line after "land," so the butterfly has clear space beside it */
+.lv-phbr { display:none; }
+@media (max-width:640px) { .lv-phbr { display:inline; } }
 </style>
 </helmet>
 
@@ -1076,7 +1085,7 @@ input:focus, textarea:focus { outline:2px solid #A84A26; outline-offset:2px; }
     <div class="lv-hero-fade" aria-hidden="true"></div>
     <div class="lv-ink" style="position:relative; z-index:2; max-width:1200px; margin:0 auto; display:flex; flex-direction:column; align-items:flex-start; gap:24px; color:#0F1F3D;">
       <span class="lv-rise" style="animation-delay:0.2s;"><span style="display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 10px; font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:0.04em; text-transform:uppercase; line-height:1.4; color:#0F1F3D;"><span style="display:inline-flex; align-items:center; gap:10px; white-space:nowrap;"><span aria-hidden="true" style="width:7px; height:7px; border-radius:50%; background:#A84A26;"></span>Registered environmental charity</span><span class="lv-sep" aria-hidden="true">·</span><span style="white-space:nowrap;">Northern Rivers, NSW</span></span></span>
-      <h1 class="lv-rise" style="animation-delay:0.35s; margin:0; font-family:'Gloock',serif; font-weight:400; font-size:clamp(42px,6.5vw,104px); max-width:10.5em; color:#0F1F3D; line-height:1; letter-spacing:-0.02em; text-wrap:balance;">We work on the health of <span ref="{{ wordRef }}" style="color:#A84A26;">land</span>, and on the <span style="color:#A84A26;">people</span> living on it.</h1>
+      <h1 class="lv-rise" style="animation-delay:0.35s; margin:0; font-family:'Gloock',serif; font-weight:400; font-size:clamp(42px,6.5vw,104px); max-width:10.5em; color:#0F1F3D; line-height:1; letter-spacing:-0.02em; text-wrap:balance;">We work on the health of <span ref="{{ wordRef }}" style="color:#A84A26;">land</span>,<br class="lv-phbr"> and on the <span style="color:#A84A26;">people</span> living on it.</h1>
       <p class="lv-rise" style="animation-delay:0.55s; margin:0; font-size:clamp(16px,1.4vw,19px); line-height:1.6; color:#2B3A57; max-width:34em; text-wrap:pretty;">The Levity Organisation is a registered environmental charity based in Nimbin, New South Wales. We research how land is managed, test what we find with the people it affects, and publish the results.</p>
       <div class="lv-rise" style="animation-delay:0.7s; display:flex; gap:10px; flex-wrap:wrap;">
         <a href="#keep-posted" class="lv-pb" style="display:inline-flex; align-items:center; gap:8px; height:54px; padding:0 28px; border-radius:999px; background:#0F1F3D; color:#FFFFFF; font-size:16px; font-weight:600; white-space:nowrap;" style-hover="background:#A84A26; color:#FFFFFF;">Keep me posted <span aria-hidden="true">→</span></a>
@@ -1734,6 +1743,7 @@ class Component extends DCLogic {
     const el = document.createElement('div');
     el.setAttribute('aria-hidden', 'true');
     el.style.cssText = 'position:absolute; left:0; top:0; width:60px; height:40px; z-index:3; pointer-events:none;';
+    el.className = 'lv-bfly';
     el.innerHTML =
       '<div style="position:absolute; inset:0; perspective:160px; transform-style:preserve-3d;">' +
         '<div class="wl" style="position:absolute; left:0; top:0; width:30px; height:38px; transform-origin:100% 50%; animation:lv-wl 0.22s ease-in-out infinite;"><div style="transform:scaleX(-1);">' + WING + '</div></div>' +
@@ -1747,6 +1757,8 @@ class Component extends DCLogic {
   target() {
     const hr = this.heroRef.current.getBoundingClientRect();
     const wr = this.wordRef.current.getBoundingClientRect();
+    // on phones the lines are tight, so the butterfly lands in the space just after "land," rather than over any letters
+    if (wr.height < 70) return { x: wr.right - hr.left + 6, y: wr.top - hr.top + wr.height * 0.5 - 30, w: hr.width, h: hr.height };
     return { x: wr.left - hr.left + wr.width * 0.55 - 30, y: wr.top - hr.top + wr.height * 0.4 - 34, w: hr.width, h: hr.height };
   }
   place(ease) {

@@ -1037,6 +1037,15 @@ input:focus, textarea:focus { outline:2px solid #A84A26; outline-offset:2px; }
 .v-tok { height:1.26em; margin:-.2em .04em -.06em; }
 .v-tok-w { position:relative; top:-.07em; }
 
+/* phones: smaller butterfly, scaled from its feet so it still lands in the same spot */
+@media (max-width:640px) { .lv-bfly > div { transform:scale(.72); transform-origin:50% 100%; } }
+/* iPhone: keep text at the designed size when the phone is turned sideways */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+
+/* phones: end the line after "land," so the butterfly has clear space beside it */
+.lv-phbr { display:none; }
+@media (max-width:640px) { .lv-phbr { display:inline; } }
+
 /* hover styles from style-hover */
 .hv1:hover{background:#ECE6D8 !important;color:#0F1F3D !important}
 .hv2:hover{background:#ECE6D8 !important;color:#0F1F3D !important}
