@@ -1350,12 +1350,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       <div class="v-txt">
         <p class="v-lab">04 · Your part in it</p>
         <h2 class="v-h2" id="v-s4">Tell us <em>who you are.</em></h2>
-        <p class="v-body">For growers, shops, kitchens and volunteers around Nimbin and Lismore. We will be in touch when the project starts. About an hour of your time.</p>
+        <p class="v-body">For growers, shops, kitchens, volunteers and partners around Nimbin and Lismore. We will be in touch when the project starts. About an hour of your time.</p>
       </div>
       <div class="v-tile v-g-warm">
         <div class="v-tcard v-roles">
           <p class="v-lab">I am a</p>
-          <div role="radiogroup" aria-label="I am a"><sc-for list="{{ groups }}" as="g" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{ g.onStr }}" class="v-r" onClick="{{ g.chat }}"><span class="v-rd" aria-hidden="true"></span><span class="v-r-t">{{ g.label }}</span><span class="v-r-d">{{ g.hint }}</span></button></sc-for></div>
+          <div role="radiogroup" aria-label="I am a"><sc-for list="{{ groups }}" as="g" hint-placeholder-count="4"><button type="button" role="radio" aria-checked="{{ g.onStr }}" class="v-r" onClick="{{ g.chat }}"><span class="v-rd" aria-hidden="true"></span><span class="v-r-t">{{ g.label }}</span><span class="v-r-d">{{ g.hint }}</span></button></sc-for></div>
           <button type="button" class="v-btn lv-pb" onClick="{{ openRegister }}">Register interest <span aria-hidden="true">→</span></button>
           <p class="v-src v-c">{{ roleNote }}</p>
         </div>
@@ -1416,7 +1416,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
             <p style="margin:0; font-size:15.5px; line-height:1.6; color:#2B3A57;">Tell us who you are and we will be in touch when the project starts. It takes about an hour of your time, at a time that suits you.</p>
             <fieldset style="margin:0; padding:0; border:0; display:flex; flex-direction:column; gap:8px;">
               <legend style="display:block; margin-bottom:6px; font-size:13px; font-weight:500; color:#2B3A57; padding:0;">I am a</legend>
-              <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+              <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
                 <label style="display:flex; align-items:center; gap:12px; min-height:52px; padding:10px 16px; border-radius:12px; border:1px solid {{ g.border }}; background:{{ g.bg }}; cursor:pointer;">
                   <input type="radio" name="lv-group" value="{{ g.id }}" checked="{{ g.on }}" onChange="{{ g.pick }}" required="required" style="width:18px; height:18px; margin:0; accent-color:#A84A26;">
                   <span style="display:flex; flex-direction:column; gap:2px;"><span style="font-size:15px; font-weight:600; color:#0F1F3D;">{{ g.label }}</span><span style="font-size:13px; line-height:1.4; color:#54607A;">{{ g.hint }}</span></span>
@@ -1465,7 +1465,8 @@ const WING = '<img src="/_blob/917a51469e56731f8ac7d4692fde274c" alt="" width="3
 const GROUPS = [
   { id: 'grower', label: 'Grower', hint: 'You grow food or raise animals around Nimbin or Lismore.' },
   { id: 'shop', label: 'Shop, kitchen or café', hint: 'You buy, sell or cook food in the district.' },
-  { id: 'volunteer', label: 'Volunteer or partner', hint: 'Interviewing, mapping, workshops, council or research.' }
+  { id: 'volunteer', label: 'Volunteer', hint: 'Interviewing, mapping or helping run workshops.' },
+  { id: 'partner', label: 'Partner', hint: 'Council, a research group or another organisation.' }
 ];
 
 const STEPS = {
@@ -1550,7 +1551,7 @@ class Component extends DCLogic {
         const val = id => { const el = f.querySelector ? f.querySelector('#' + id) : null; return el ? el.value.trim() : ''; };
         const email = val('lv-reg-email'), name = val('lv-reg-name');
         this.setState({ regSending: true, regErr: false });
-        const go = typeof subscribe === 'function' ? subscribe({ email, name, source: 'Register interest', properties: { signup_form: 'register_interest', levity_group: this.state.group || '', levity_where: val('lv-reg-where'), levity_note: val('lv-reg-note') } }) : Promise.resolve();
+        const go = typeof subscribe === 'function' ? subscribe({ email, name, source: 'Register interest', event: 'Registered Interest', properties: { signup_form: 'register_interest', levity_group: this.state.group || '', levity_where: val('lv-reg-where'), levity_note: val('lv-reg-note') } }) : Promise.resolve();
         go.then(() => this.setState({ regSent: true, regSending: false }), () => this.setState({ regSending: false, regErr: true }));
       },
       groups: GROUPS.map((x) => ({ ...x, on: g === x.id, border: g === x.id ? '#0F1F3D' : 'rgba(23,48,95,0.2)', bg: g === x.id ? '#ECE6D8' : '#FFFFFF', pick: () => this.setState({ group: x.id }), chat: () => this.setState({ role: x.id, group: x.id }), onStr: this.state.role === x.id ? 'true' : 'false', cardq: 'v-r' + (this.state.role === x.id ? ' is-on' : '') })),

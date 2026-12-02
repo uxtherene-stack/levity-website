@@ -32,7 +32,7 @@ export function sty(str) {
 // The list's own opt-in setting (double opt-in) decides whether Klaviyo sends a confirm email first.
 const KLAVIYO_KEY = process.env.KLAVIYO_PUBLIC_KEY;
 const KLAVIYO_LIST = process.env.KLAVIYO_LIST_ID;
-export async function subscribe({ email, name, properties, source }) {
+export async function subscribe({ email, name, properties, source, event }) {
   if (!KLAVIYO_KEY || !KLAVIYO_LIST) throw new Error('Sign-up is not connected yet');
   const parts = (name || '').trim().split(/\s+/).filter(Boolean);
   const attributes = { email, properties: properties || {}, subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } } };
@@ -43,5 +43,16 @@ export async function subscribe({ email, name, properties, source }) {
     body: JSON.stringify({ data: { type: 'subscription', attributes: { custom_source: source || 'Website', profile: { data: { type: 'profile', attributes } } }, relationships: { list: { data: { type: 'list', id: KLAVIYO_LIST } } } } }),
   });
   if (!res.ok) throw new Error('Klaviyo ' + res.status);
+  // A list trigger only fires the first time someone joins, so the register form also sends an event.
+  // Flows for each role trigger on this event and split on levity_group. A failed event does not fail the sign-up.
+  if (event) {
+    try {
+      await fetch('https://a.klaviyo.com/client/events?company_id=' + encodeURIComponent(KLAVIYO_KEY), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/vnd.api+json', accept: 'application/vnd.api+json', revision: '2025-01-15' },
+        body: JSON.stringify({ data: { type: 'event', attributes: { properties: properties || {}, metric: { data: { type: 'metric', attributes: { name: event } } }, profile: { data: { type: 'profile', attributes: { email, properties: properties || {} } } } } } }),
+      });
+    } catch (e) { /* sign-up already succeeded */ }
+  }
   return true;
 }
